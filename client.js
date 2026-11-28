@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-multiwindow',
+  id: 'dsh-more-windows',
   factory: function factory(require) {
     var module = { exports: {} }
     var exports = module.exports
