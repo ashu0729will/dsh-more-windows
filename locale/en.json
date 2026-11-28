@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Multi-window",
+    "description": "Pop any session out into its own OS window: choose Open in separate window from a session's menu or row button, and the session loads selected in a chromeless browser window. Windows share one Host; approvals are first-answer-wins.",
+    "detail": "docs/DETAIL.md"
+  }
+}

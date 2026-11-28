@@ -1,0 +1,7 @@
+- insert:
+    - id: multiwindow
+      name: 'dsh-more-windows'
+      config:
+        browser: auto
+        width: 1280
+        height: 900
