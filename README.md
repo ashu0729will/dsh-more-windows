@@ -39,6 +39,7 @@ github:ashu0729will/dsh-more-windows
 
 ## 更新记录
 
+- 0.2.0 · 2026-11-30 · 抑制 Chrome 自动翻译：页面注入 notranslate 标记，spawn 加 --disable-features=Translate，独立窗口内容不再被谷歌翻译改写。
 - 0.1.1 · 2026-11-28 · 修复 client.js 里硬编码的旧模块 id：批量脚本注册重复会让排在后面的模块（模型选择等）整块失效。
 - 0.1.0 · 2026-11-28 · 首个可用版本：右键/行按钮弹出会话到独立无框窗口，端到端实测通过。
 

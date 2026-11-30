@@ -109,7 +109,9 @@ export function apply(ctx, config = {}) {
           return json(200, { ok: true, mode: 'default-browser' })
         }
         if (browser.binary !== undefined) {
-          const child = spawn(browser.binary, [`--app=${url.href}`, `--window-size=${width},${height}`, '--new-window'], { detached: true, stdio: 'ignore' })
+          // --disable-features=Translate keeps Chrome's page translator out of the
+          // detached window entirely; the window exists only for DSH anyway.
+          const child = spawn(browser.binary, [`--app=${url.href}`, `--window-size=${width},${height}`, '--new-window', '--disable-features=Translate'], { detached: true, stdio: 'ignore' })
           child.on('error', () => {})
           child.unref()
           return json(200, { ok: true, mode: 'app-window', browser: browser.binary })

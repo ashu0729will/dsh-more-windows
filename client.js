@@ -8,6 +8,23 @@ window.__ModuleLoader__.load({
     var SELECTION_KEY = 'dsh.sessions.current'
     var ROUTE_OPEN = 'api/multiwindow.open'
 
+    // Chrome's auto-translate treats the Chinese UI as a foreign page and rewrites
+    // it in detached windows. notranslate opts the whole document out; it must land
+    // before Chrome's translation heuristic reads the page, so inject it at module
+    // evaluation time rather than inside a plugin effect.
+    try {
+      if (typeof document !== 'undefined' && document.head !== null
+        && document.head.querySelector('meta[name="google"][content="notranslate"]') === null) {
+        var meta = document.createElement('meta')
+        meta.name = 'google'
+        meta.content = 'notranslate'
+        document.head.appendChild(meta)
+      }
+      if (typeof document !== 'undefined' && document.documentElement !== null) {
+        document.documentElement.setAttribute('translate', 'no')
+      }
+    } catch (ignored) { /* translation opt-out is best-effort */ }
+
     function isZh() {
       var language = ''
       try {
